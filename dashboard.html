@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>世遗文旅 - 数字驾驶舱</title>
+        <link rel="stylesheet" href="styles.css">
+        <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=547c13b45e863573c8f37f2dd2dd5763&plugin=AMap.3DMap,AMap.Marker,AMap.InfoWindow"></script>
+    </head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>世遗文旅数字驾驶舱</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" onclick="location.href='admin.html'">管理后台</button>
+                <button class="btn btn-outline" onclick="location.href='index.html'">退出登录</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <!-- 左侧板块 -->
+            <div class="left-panel">
+                <div class="panel-section">
+                    <h2>游客分析</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">12,543</div>
+                            <div class="stat-label">今日游客</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">89,765</div>
+                            <div class="stat-label">本月游客</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">+12.5%</div>
+                            <div class="stat-label">同比增长</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="visitorChart" width="300" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h2>热门景点</h2>
+                    <div class="attraction-list">
+                        <div class="attraction-item" onclick="openAttractionModal(1)">
+                            <div class="attraction-name">长城</div>
+                            <div class="attraction-visitors">3,245 游客</div>
+                        </div>
+                        <div class="attraction-item" onclick="openAttractionModal(2)">
+                            <div class="attraction-name">故宫</div>
+                            <div class="attraction-visitors">2,890 游客</div>
+                        </div>
+                        <div class="attraction-item" onclick="openAttractionModal(3)">
+                            <div class="attraction-name">兵马俑</div>
+                            <div class="attraction-visitors">2,156 游客</div>
+                        </div>
+                        <div class="attraction-item" onclick="openAttractionModal(4)">
+                            <div class="attraction-name">黄山</div>
+                            <div class="attraction-visitors">1,876 游客</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 中间板块 -->
+            <div class="center-panel">
+                <div class="metrics-section">
+                    <h2>核心指标</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-content">
+                                <div class="metric-value">98.2%</div>
+                                <div class="metric-label">景区运营率</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-content">
+                                <div class="metric-value">¥125.6万</div>
+                                <div class="metric-label">今日营收</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">⭐</div>
+                            <div class="metric-content">
+                                <div class="metric-value">4.8/5.0</div>
+                                <div class="metric-label">游客满意度</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🚨</div>
+                            <div class="metric-content">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">安全事件</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-section">
+                    <h2>景区三维地图</h2>
+                    <div class="map-container">
+                        <div id="map" style="width: 100%; height: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧板块 -->
+            <div class="right-panel">
+                <div class="panel-section">
+                    <h2>实时监控</h2>
+                    <div class="monitoring-list">
+                        <div class="monitoring-item">
+                            <div class="monitoring-name">入口通道</div>
+                            <div class="monitoring-status">
+                                <span class="status-indicator online"></span>
+                                正常
+                            </div>
+                        </div>
+                        <div class="monitoring-item">
+                            <div class="monitoring-name">安防系统</div>
+                            <div class="monitoring-status">
+                                <span class="status-indicator online"></span>
+                                正常
+                            </div>
+                        </div>
+                        <div class="monitoring-item">
+                            <div class="monitoring-name">消防系统</div>
+                            <div class="monitoring-status">
+                                <span class="status-indicator online"></span>
+                                正常
+                            </div>
+                        </div>
+                        <div class="monitoring-item">
+                            <div class="monitoring-name">停车场</div>
+                            <div class="monitoring-status">
+                                <span class="status-indicator warning"></span>
+                                接近饱和
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h2>系统通知</h2>
+                    <div class="notification-list">
+                        <div class="notification-item">
+                            <div class="notification-time">10:30</div>
+                            <div class="notification-content">景区入口客流量增加，请做好疏导准备</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-time">09:15</div>
+                            <div class="notification-content">设备维护完成，所有系统已恢复正常</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-time">08:45</div>
+                            <div class="notification-content">今日天气预报：晴，温度18-25℃</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 景点详情弹窗 -->
+    <div id="attractionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">景点详情</h2>
+                <button class="close-btn" onclick="closeAttractionModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- 弹窗内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
